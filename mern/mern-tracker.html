@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MERN Tracker</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="topbar">
+  <div class="logo">MERN/tracker</div>
+  <div class="nav-tabs" style="display:flex;gap:2px;flex-wrap:wrap;">
+    <button class="nt on" onclick="V('syllabus')">📚 Syllabus</button>
+    <button class="nt" onclick="V('heatmap')">🔥 Heatmap</button>
+    <button class="nt" onclick="V('timer')">⏱ Timer</button>
+    <button class="nt" onclick="V('flash')">🃏 Flash</button>
+    <button class="nt" onclick="V('interview')">🎤 Interview</button>
+    <button class="nt" onclick="V('projects')">🚀 Projects</button>
+    <button class="nt" onclick="V('goals')">🎯 Goals</button>
+    <button class="nt" onclick="V('roadmap')">🗺️ Roadmap</button>
+    <button class="nt" onclick="V('resume')">📄 Resume</button>
+    <button class="nt" onclick="V('jobs')">💼 Jobs</button>
+    <button class="nt" onclick="V('export')">📤 Export</button>
+    <button class="nt" onclick="V('achievements')">🏆 Badges</button>
+    <button class="nt" onclick="V('mock')">🎤 Mock</button>
+    <button class="nt" onclick="V('companies')">🏢 Companies</button>
+  </div>
+  <div class="tr">
+    <div class="streak" id="streakEl">🔥 1 day</div>
+    <button class="addbtn" onclick="openAddMod()">+ Module</button>
+    <button class="addbtn" id="darkBtn" onclick="toggleDark()" style="background:transparent;border-color:rgba(255,255,255,.3);color:var(--white)">🌙</button>
+  </div>
+</div>
+<div class="prow">
+  <div class="plbl">OVERALL</div>
+  <div class="pbar"><div class="pfill" id="pfill" style="width:0%"></div></div>
+  <div class="ppct" id="ppct">0%</div>
+  <div class="pcnt" id="pcnt">0 / 0 done</div>
+</div>
+<div class="layout">
+  <div class="sidebar" id="sidebar"></div>
+  <div class="content" id="content"></div>
+</div>
+<div class="mbg" id="mbg" onclick="if(event.target===this)closeMdl()">
+  <div class="mdl">
+    <div class="mdl-hdr">
+      <div class="mdl-title" id="mdlTitle">-</div>
+      <button class="mdl-close" onclick="closeMdl()">✕</button>
+    </div>
+    <div id="mdlBody"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<!-- Scripts Loader -->
+<script src="js/data.js"></script>
+<script src="js/state.js"></script>
+<script src="js/views/syllabus.js"></script>
+<script src="js/views/roadmap.js"></script>
+<script src="js/views/timer.js"></script>
+<script src="js/views/flashcards.js"></script>
+<script src="js/views/interview.js"></script>
+<script src="js/views/trackers.js"></script>
+<script src="js/views/misc.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
